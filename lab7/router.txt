@@ -1,0 +1,103 @@
+# r1
+enable 
+configure terminal 
+interface GigabitEthernet 0/0 
+ip address 192.168.18.1 255.255.255.0 
+no shutdown 
+exit 
+interface Serial 0/0/0 
+ip address 172.16.2.1 255.255.255.252 
+no shutdown 
+exit 
+interface Serial0/0/1 
+ip address 172.16.1.1 255.255.255.252 
+no shutdown 
+exit 
+exit
+wr mem
+
+show ip route connected
+enable 
+configure terminal 
+router ospf 1
+router-id 1.1.1.1
+network 192.168.18.0 0.0.0.255 area 0
+network 172.16.2.0 0.0.0.3 area 0 
+network 172.16.1.0 0.0.0.3 area 0 
+passive-interface GigabitEthernet 0/0 
+end
+show running-config
+
+show ip ospf neighbor
+
+enable
+configure terminal 
+interface Serial0/0/1 
+shutdown
+
+# r2
+enable 
+configure terminal 
+interface GigabitEthernet 0/0 
+ip address 192.168.28.1 255.255.255.0 
+no shutdown 
+exit 
+interface Serial 0/0/0 
+ip address 172.16.1.2 255.255.255.252 
+no shutdown 
+exit 
+interface Serial0/0/1 
+ip address 172.16.3.2 255.255.255.252 
+no shutdown 
+exit 
+exit
+wr mem
+
+show ip route connected
+enable 
+configure terminal 
+router ospf 1
+router-id 2.2.2.2
+network 192.168.28.0 0.0.0.255 area 0
+network 172.16.1.0 0.0.0.3 area 0 
+network 172.16.3.0 0.0.0.3 area 0 
+passive-interface GigabitEthernet 0/0 
+end
+show running-config
+
+show ip route
+
+show ip route
+tracert 192.168.18.10
+
+# r3
+enable 
+configure terminal 
+interface GigabitEthernet 0/0 
+ip address 192.168.38.1 255.255.255.0 
+no shutdown 
+exit 
+interface Serial 0/0/0 
+ip address 172.16.2.3 255.255.255.252 
+no shutdown 
+exit 
+interface Serial0/0/1 
+ip address 172.16.3.1 255.255.255.252 
+no shutdown 
+exit 
+exit
+wr mem
+
+show ip route connected
+enable 
+configure terminal 
+router ospf 1
+router-id 3.3.3.3
+network 192.168.38.0 0.0.0.255 area 0
+network 172.16.2.0 0.0.0.3 area 0 
+network 172.16.3.0 0.0.0.3 area 0 
+passive-interface GigabitEthernet 0/0 
+end
+show running-config
+
+show ip route
