@@ -1,0 +1,113 @@
+# vlan 10
+
+enable 
+configure terminal
+vlan 10 
+name Vlanl0 
+exit
+interface fastethernet 0/1 
+switchport mode access 
+switchport access vlan 10 
+exit
+
+# vlan 20
+
+enable 
+configure terminal
+vlan 20 
+name Vlan20 
+exit 
+interface fastethernet 0/2 
+switchport mode access 
+switchport access vlan20 
+exit 
+interface fastethernet 0/3 
+switchport mode access 
+switchport access vlan20 
+exit
+
+# vlan 30
+
+enable 
+configure terminal
+vlan 30 
+name Vlan30 
+exit 
+interface fastethernet 0/2 
+switchport mode access 
+switchport access vlan30 
+exit 
+interface fastethernet 0/3 
+switchport mode access 
+switchport access vlan30 
+exit
+
+show vlan
+
+show vlan brief 
+
+show running-config
+
+# switch 0
+
+configure terminal 
+interface GigabitEthernet 0/1 
+switchport mode trunk 
+switchport trunk allowed vlan 10,20
+
+# switch 1
+
+configure terminal 
+interface GigabitEthernet 0/1 
+switchport mode trunk 
+switchport trunk allowed vlan 10,20
+interface GigabitEthernet 0/2 
+switchport mode trunk 
+switchport trunk allowed vlan 10,30
+
+# switch 2
+
+configure terminal 
+interface GigabitEthernet 0/1 
+switchport mode trunk 
+switchport trunk allowed vlan 10,30
+
+# router
+
+enable
+configure terminal
+interface GigabitEthernet0/0
+no shutdown
+
+# router 
+
+interface GigabitEthernet0/0.10
+encapsulation DotlQ 10 
+ip address 192.168.18.254 255.255.255.0
+no shutdown 
+exit
+
+interface GigabitEthernet0/0.20
+encapsulation Dot1Q 20 
+ip address 192.168.28.254 255.255.255.0
+no shutdown 
+exit
+
+interface GigabitEthernet0/0.30
+encapsulation Dot1Q 30 
+ip address 192.168.38.254 255.255.255.0
+no shutdown 
+exit
+
+show running-config
+
+# switch 2
+
+enable 
+configure terminal 
+interface GigabitEthernet0/2 
+switchport mode trunk
+exit
+exit
+
+show vlan
