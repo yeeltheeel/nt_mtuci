@@ -1,0 +1,139 @@
+# router 0
+
+en
+conf t
+int fast9/0
+ip address 10.231.192.1 255.255.248.0
+no shutdown
+exit
+exit
+
+# router 1
+
+en
+conf t
+int fast7/0
+ip address 10.231.200.1 255.255.252.0
+no shutdown
+exit
+exit
+
+# router 2
+
+en
+conf t
+int fast7/0
+ip address 10.231.204.1 255.255.255.128
+no shutdown
+exit
+exit
+
+############ task 2 ############
+
+# router 0
+
+en
+conf t
+ip dhcp excluded-address 192.168.0.1
+ip dhcp excluded-address 192.168.0.62
+ip dhcp pool LAN1
+network 192.168.0.0 255.255.255.192
+default-router 192.168.0.1
+exit
+exit
+
+en
+conf t
+int fast7/0
+ip address 192.168.0.1 255.255.255.192
+no shutdown
+int GigabitEthernet9/0
+ip address 172.16.1.1 255.255.255.0
+no shutdown
+int GigabitEthernet8/0
+ip address 172.16.3.1 255.255.255.0
+no shutdown
+exit
+exit
+
+ip route 192.168.2.0 255.255.254.0 172.16.1.2
+
+en 
+conf t
+router rip
+version 2
+no auto-summary
+network 192.168.0.0
+network 172.16.0.0
+exit
+exit
+
+show ip route
+
+# router 1
+
+en
+conf t
+ip dhcp excluded-address 192.168.2.1
+ip dhcp excluded-address 192.168.3.254
+ip dhcp pool LAN2
+network 192.168.2.0 255.255.254.0
+default-router 192.168.2.1
+exit
+exit
+
+en
+conf t
+int fast7/0
+ip address 192.168.2.1 255.255.254.0
+no shutdown
+int GigabitEthernet9/0
+ip address 172.16.1.2 255.255.255.0
+no shutdown
+int GigabitEthernet8/0
+ip address 172.16.2.1 255.255.255.0
+no shutdown
+exit
+exit
+
+ip route 192.168.0.0 255.255.255.192 172.16.1.1
+ip route 192.168.4.0 255.255.254.0 172.16.2.2
+
+# router 2
+
+en
+conf t
+ip dhcp excluded-address 192.168.4.1
+ip dhcp excluded-address 192.168.5.254
+ip dhcp pool LAN3
+network 192.168.4.0 255.255.254.0
+default-router 192.168.4.1
+exit
+exit
+
+en
+conf t
+int fast7/0
+ip address 192.168.4.1 255.255.254.0
+no shutdown
+int GigabitEthernet9/0
+ip address 172.16.2.2 255.255.255.0
+no shutdown
+int GigabitEthernet8/0
+ip address 172.16.3.2 255.255.255.0
+no shutdown
+exit
+exit
+
+ip route 192.168.2.0 255.255.254.0 172.16.2.1
+
+en 
+conf t
+router rip
+version 2
+no auto-summary
+network 192.168.4.0
+network 192.168.5.0
+network 172.16.0.0
+exit
+exit
